@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ============ Design tokens (1440px canvas) ============ */
+@theme {
+  --color-ink: #0e0f11;
+  --color-ink-2: #26282c;
+  --color-muted: #6b6f76;
+  --color-muted-2: #9a9ea5;
+  --color-line: #ececee;
+  --color-sky: #bfe2f8;
+  --color-sky-2: #dcf0fc;
+  --color-sky-deep: #a7d3f3;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), sans-serif;
+
+  --shadow-soft: 0 10px 30px rgb(20 40 70 / 0.08), 0 2px 6px rgb(20 40 70 / 0.04);
+  --shadow-lift: 0 18px 40px rgb(20 40 70 / 0.12);
+  --shadow-btn: 0 6px 16px rgb(0 0 0 / 0.18);
+  --shadow-nav: 0 8px 30px rgb(30 80 130 / 0.1);
+  --shadow-paper: 0 18px 40px rgb(30 70 110 / 0.14);
+  --shadow-tile: 0 12px 28px rgb(0 0 0 / 0.14);
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-intro: intro 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-nav-in: nav-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-zoom: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-plane: plane 5s ease-in-out infinite;
+
+  @keyframes intro {
+    from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes nav-in {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-zoom {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+  @keyframes plane {
+    0%, 100% { transform: translate(0, 0) rotate(-12deg); }
+    50% { transform: translate(6px, -10px) rotate(-6deg); }
+  }
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-14px) rotate(-2deg); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* page container: 1290px content + 24px gutters */
+@utility wrap {
+  width: 100%;
+  max-width: 1338px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* torn-paper highlight behind heading text */
+@utility hl {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M2 5 L10 2 L19 5 L30 1 L41 4 L53 2 L64 5 L76 1 L88 4 L99 2 L111 5 L123 1 L134 4 L146 2 L158 5 L170 1 L181 4 L192 2 L199 5 L197 14 L200 22 L198 31 L199 38 L190 36 L179 39 L167 36 L155 40 L143 37 L131 39 L119 36 L107 40 L95 37 L83 39 L71 36 L59 40 L47 37 L35 39 L23 36 L12 40 L1 37 L3 28 L0 19 L2 11 Z' fill='%23A9D9F7'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding-inline: 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@utility hl-white {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M2 5 L10 2 L19 5 L30 1 L41 4 L53 2 L64 5 L76 1 L88 4 L99 2 L111 5 L123 1 L134 4 L146 2 L158 5 L170 1 L181 4 L192 2 L199 5 L197 14 L200 22 L198 31 L199 38 L190 36 L179 39 L167 36 L155 40 L143 37 L131 39 L119 36 L107 40 L95 37 L83 39 L71 36 L59 40 L47 37 L35 39 L23 36 L12 40 L1 37 L3 28 L0 19 L2 11 Z' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+/* fade the partner marquee at both edges */
+@utility mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+/* striped box shown until the generated image exists in /public/images */
+@layer components {
+  .img-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+    text-align: center;
+    word-break: break-all;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: #5a7388;
+    border: 1px dashed #a9c8df;
+    border-radius: 12px;
+    background: repeating-linear-gradient(45deg, #e6f2fb 0 10px, #f2f8fd 10px 20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
