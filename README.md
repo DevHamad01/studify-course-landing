@@ -34,8 +34,8 @@ Hero → Partners → Why It Matters → Courses → Testimonials → How It Wor
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build
-npm start        # serve the build
+npm run build    # static export in out/
+npx serve out    # preview the build locally
 ```
 
 ## Customize
@@ -56,3 +56,17 @@ src/
   data/content.ts    all page copy and data
 public/images/       illustrations, avatars, course covers
 ```
+
+## Deploy
+
+The site is a static export (`output: "export"` in `next.config.ts`): `npm run build` writes the whole site to `out/`, so it runs on any static host.
+
+**Cloudflare Pages:**
+
+| Setting | Value |
+|---|---|
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+
+It also works on Vercel and Netlify with the same build command and output folder.
